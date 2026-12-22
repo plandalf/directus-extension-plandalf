@@ -4,7 +4,7 @@ Place a Buy button, Checkout or Deadline timer in a JSON field. The seller needs
 
 ## Install
 
-For Directus 12.8.0 or later in the 12.x series. Choose one installation method. For manual installs and the separate front end, download [directus-extension-plandalf-1.0.0.tgz](https://github.com/plandalf/directus-extension-plandalf/releases/latest/download/directus-extension-plandalf-1.0.0.tgz) from the latest release. The setup guide with screenshots is at [plandalf.com/docs/websites/directus](https://plandalf.com/docs/websites/directus).
+For Directus 12.8.0 or later in the 12.x series. Choose one installation method. For manual installs, download [directus-extension-plandalf-1.0.0.tgz](https://github.com/plandalf/directus-extension-plandalf/releases/latest/download/directus-extension-plandalf-1.0.0.tgz) from the latest release. The setup guide with screenshots is at [plandalf.com/docs/websites/directus](https://plandalf.com/docs/websites/directus).
 
 * **Marketplace**. Once listed, search for Plandalf under Settings → Marketplace and install it. This is a Data Studio interface, compatible with the default extension trust setting. On Directus Cloud use the Marketplace once listed. Private custom deployment requires the [Cloud custom extensions feature](https://directus.com/docs/cloud/configuration/custom-extensions).
 * **Self-hosted extensions folder**. From the project directory run the following, then restart Directus.
@@ -14,13 +14,12 @@ mkdir -p extensions/directus-extension-plandalf
 tar -xzf directus-extension-plandalf-1.0.0.tgz --strip-components=1 -C extensions/directus-extension-plandalf
 ```
 
-* **Custom Docker image**. Put the archive beside this Dockerfile, build the image and use it for your Directus service. Keep volume mounts from hiding the installed directory.
+* **Custom Docker image**. Build the image from this Dockerfile and use it for your Directus service. Keep volume mounts from hiding the installed directory.
 
 ```dockerfile
 FROM node:26-alpine AS build
 WORKDIR /build
-COPY directus-extension-plandalf-1.0.0.tgz .
-RUN npm install --omit=dev ./directus-extension-plandalf-1.0.0.tgz
+RUN npm install --omit=dev directus-extension-plandalf
 FROM directus/directus:12.8.0
 COPY --from=build /build/node_modules/directus-extension-plandalf /directus/extensions/directus-extension-plandalf
 ```
@@ -37,7 +36,7 @@ See [Directus installation methods](https://directus.com/docs/self-hosting/inclu
 
 ## Render the page
 
-In the front-end project run `npm install ./directus-extension-plandalf-1.0.0.tgz`. Use this example in a server template or static build with your own Directus origin.
+In the front-end project run `npm install directus-extension-plandalf`. Use this example in a server template or static build with your own Directus origin.
 
 ```js
 import { renderPage } from 'directus-extension-plandalf/frontend'
